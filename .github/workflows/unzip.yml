@@ -1,2 +1,34 @@
-- name: Extract Action
-  uses: ihiroky/extract-action@v1
+name: Unzip Back2.zip
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Back2.zip'
+  workflow_dispatch: # Allows you to also run this manually from the Actions tab
+
+permissions:
+  contents: write # Grants the workflow permission to commit and push files
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip Back2.zip
+        run: |
+          unzip -o Back2.zip -d .
+          rm Back2.zip # Optional: removes the zip file after extracting (delete this line to keep it)
+
+      - name: Commit and push extracted files
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add .
+          git diff-index --quiet HEAD || git commit -m "Extract Back2.zip"
+          git push
+          
