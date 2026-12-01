@@ -1,34 +1,34 @@
-name: Unzip Back2.zip
+name: Unzip Assets
 
 on:
   push:
     branches:
       - main
     paths:
-      - 'Back2.zip'
-  workflow_dispatch: # Allows you to also run this manually from the Actions tab
+      - 'assets.zip'
+  workflow_dispatch: # Allows you to also run it manually from the Actions tab
 
 permissions:
-  contents: write # Grants the workflow permission to commit and push files
+  contents: write # Required so the workflow can commit the unzipped files back to the repo
 
 jobs:
   unzip:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip Back2.zip
+      - name: Extract assets.zip
         run: |
-          unzip -o Back2.zip -d .
-          rm Back2.zip # Optional: removes the zip file after extracting (delete this line to keep it)
+          unzip -o assets.zip
+          # Optional: Remove assets.zip after extracting by uncommenting the line below
+          # rm assets.zip
 
       - name: Commit and push extracted files
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add .
-          git diff-index --quiet HEAD || git commit -m "Extract Back2.zip"
+          git diff-index --quiet HEAD || git commit -m "Extract assets.zip"
           git push
           
